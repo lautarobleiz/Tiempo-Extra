@@ -67,16 +67,16 @@ export default function League (){
                 const data = await checkResponse(response)
                 
                 if (currentId === 85){
-                    console.log("Data del fetch de posiciones: ",data.groups["Clausura, Group A"])
-                    setArgGroupA(data.groups["Clausura, Group A"])
-                    setArgGroupB(data.groups["Clausura, Group B"])
+                    setArgGroupA(data.groups?.["Clausura, Group A"] ?? [])
+                    setArgGroupB(data.groups?.["Clausura, Group B"] ?? [])
                 }else{
+                    //Agrego el ?? por si se intenta acceder a la página en el período 
+                    //de transición entre una temporada finalizada y una nueva que no 
+                    //arrancó todavia.
                     if (isTournament()){
-                        console.log("Data del fetch de posiciones: ",data.groups)
-                        setTournamentGroups(data.groups)
+                        setTournamentGroups(data.groups ?? {})
                     }else{
-                        console.log("Data del fetch de posiciones: ",data.standings)
-                        setStandings(data.standings)
+                        setStandings(data.standings ?? [])
                     }
                 }
             } catch (error) {
@@ -215,14 +215,20 @@ export default function League (){
         (a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime()
     )
 
+    const emptyTable = (
+        <div className="col-span-full italic text-md flex justify-center items-center text-zinc-400 bg-zinc-800 py-4">
+            <span className="w-full text-center">
+                Todavía no hay datos disponibles para esta temporada.
+            </span>
+        </div>
+    )
+
+
     return (
         <div id="main-container-home" className="text-white flex flex-col items-center justify-between min-h-screen bg-neutral-900">
             <NavBar />
             {
                 currentId === 85 ? 
-
-
-
                 /*
                 -----NOTA: LO MEJOR ES HACER 2 BOTONES, UNO PARA APERTURA Y OTRO PARA CLAUSURA. ASI
                 MOSTRAS UNO U OTRO SEGUN QUIERAS, ya que sino la página va a quedar recontra larga y
@@ -237,9 +243,9 @@ export default function League (){
                 conviene hacer es: 
                 ---Para las tablas de posiciones---
                     Primero compruebo si el id de la liga es 85. Si lo es, 
-                    entonces hago un fetch que me traiga toda la temporada (como esta ahora): uno para el Apertura, que va desde el 2026/01/22 
-                    hasta el 2026/05/05 (última fecha de la "league_phase") y otro para el Clausura,
-                    que va desde el 2026/07/10 hasta el 2026/11/16.
+                    entonces hago un fetch que me traiga toda la temporada (como esta ahora): uno para el 
+                    Apertura, que va desde el 2026/01/22 hasta el 2026/05/05 (última fecha de la "league_phase") 
+                    y otro para el Clausura, que va desde el 2026/07/10 hasta el 2026/11/16.
                 ---Para los fixtures---
                     Hacer lo mismo que para las tablas, pero con las fechas desde y hasta que correspondan
                     a la "round_of_16" y a la "final", respectivamente.
@@ -251,46 +257,48 @@ export default function League (){
                                 {getLeagueName(currentId)}
                             </span>
                         </div>
-                        <div id="event-header-A" className="col-span-full text-2xl flex justify-center items-center text-slate-100 bg-emerald-800 font-bold py-2 rounded-t-md bebas-neue-regular border-b border-b-emerald-600">
-                            <span className="w-full text-center">
-                                Grupo A
-                            </span>
-                        </div>
-                        <Fragment>
-                            <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
-                        </Fragment>
                         {
-                            argGroupA.map((team, index) => {
-                                return (
+                            argGroupA.length === 0 && argGroupB.length === 0 ? emptyTable : (
+                                <>
+                                    <div id="event-header-A" className="col-span-full text-2xl flex justify-center items-center text-slate-100 bg-emerald-800 font-bold py-2 rounded-t-md bebas-neue-regular border-b border-b-emerald-600">
+                                        <span className="w-full text-center">
+                                            Grupo A
+                                        </span>
+                                    </div>
                                     <Fragment>
-                                        {renderRow(currentId, team, index)}
+                                        <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
                                     </Fragment>
-                                );
-                            })
-                        }         
-                        <div id="event-header-A" className="mt-10 col-span-full text-2xl flex justify-center items-center text-slate-100 bg-emerald-800 font-bold py-2 rounded-t-md bebas-neue-regular border-b border-b-emerald-600">
-                            <span className="w-full text-center">
-                                Grupo B
-                            </span>
-                        </div>
-                        <Fragment>
-                            <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
-                        </Fragment>
-                        {
-                            argGroupB.map((team, index) => {
-                                return (
+                                    {
+                                        argGroupA.map((team, index) => {
+                                            return (
+                                                <Fragment>
+                                                    {renderRow(currentId, team, index)}
+                                                </Fragment>
+                                            );
+                                        })
+                                    }         
+                                    <div id="event-header-A" className="mt-10 col-span-full text-2xl flex justify-center items-center text-slate-100 bg-emerald-800 font-bold py-2 rounded-t-md bebas-neue-regular border-b border-b-emerald-600">
+                                        <span className="w-full text-center">
+                                            Grupo B
+                                        </span>
+                                    </div>
                                     <Fragment>
-                                        {renderRow(currentId, team, index)}
+                                        <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
                                     </Fragment>
-                                );
-                            })
-                        }     
+                                    {
+                                        argGroupB.map((team, index) => {
+                                            return (
+                                                <Fragment>
+                                                    {renderRow(currentId, team, index)}
+                                                </Fragment>
+                                            );
+                                        })
+                                    }     
+                                </>
+                            )
+                        }
                     </div>
                 </div>
-
-
-
-
                 : (
                     isTournament() ?
                         <div id="main-table-container" className="w-full max-w-5xl my-auto py-15 mx-auto">
@@ -347,16 +355,16 @@ export default function League (){
                                         Posiciones
                                     </span>
                                 </div>
-                                <Fragment>
-                                    <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
-                                </Fragment>
-                                {standings.map((team, index) => {
-                                    return (
-                                        <Fragment>
-                                            {renderRow(currentId, team, index)}
-                                        </Fragment>
-                                    );
-                                })}            
+                                {standings.length === 0 ? emptyTable : (
+                                    <>
+                                        <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
+                                        {standings.map((team, index) => (
+                                            <Fragment>
+                                                {renderRow(currentId, team, index)}
+                                            </Fragment>
+                                        ))}
+                                    </>
+                                )}         
                             </div>
                         </div>
                         :
@@ -372,16 +380,16 @@ export default function League (){
                                         Posiciones
                                     </span>
                                 </div>
-                                <Fragment>
-                                    <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
-                                </Fragment>
-                                {standings.map((team, index) => {
-                                    return (
-                                        <Fragment>
-                                            {renderRow(currentId, team, index)}
-                                        </Fragment>
-                                    );
-                                })}            
+                                {standings.length === 0 ? emptyTable : (
+                                    <>
+                                        <HeaderLeagueTable isUEFA={isUEFA()} isTournament={isTournament()}/>
+                                        {standings.map((team, index) => (
+                                            <Fragment>
+                                                {renderRow(currentId, team, index)}
+                                            </Fragment>
+                                        ))}
+                                    </>
+                                )}          
                             </div>
                         </div>
                     ) 
@@ -390,7 +398,7 @@ export default function League (){
 
             <div id="main-event-container" className="w-full max-w-5xl my-auto py-15">
                 <div className="grid grid-cols-[3rem_1fr]">
-                    <div id="event-header" className="col-span-2 rounded-t-md text-md flex justify-center items-center text-slate-100 bg-emerald-800 font-bold py-2">
+                    <div id="event-header" className="col-span-2 rounded-t-md text-md flex justify-center items-center text-slate-100 bg-emerald-800 font-bold py-2 border-b border-b-emerald-600">
                         <span className="w-full text-center bebas-neue-regular text-2xl">
                             Fecha actual
                         </span>

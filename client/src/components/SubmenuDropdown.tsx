@@ -16,23 +16,31 @@ export default function SubmenuDropdown ({code, name, tournament, id}: props){
                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger className="flex w-full items-center justify-between gap-2 text-white hover:bg-neutral-700 transition-colors">
                         <span className="flex items-center gap-2 whitespace-nowrap">
-                            <img src={`https://flagcdn.com/w40/${code.toLowerCase()}.png`} alt={code} className="w-5 h-auto object-cover inline-block"/>
+                            <img
+                                src={`https://flagcdn.com/w40/${code.toLowerCase()}.png`}
+                                alt={code}
+                                className="w-5 h-auto object-cover inline-block"
+                            />
                             {name}
                         </span>
                     </DropdownMenuSubTrigger>
-                    <DropdownMenuPortal className="rounded-none">
-                        <DropdownMenuSubContent className="w-auto rounded-none ">
-                            <DropdownMenuItem className="whitespace-nowrap cursor-pointer hover:text-amber-300 hover:bg-neutral-700 transition-colors">
-                                <a href={`/league/${id}`}>{tournament}</a>
+                    <DropdownMenuPortal>
+                        <DropdownMenuSubContent className="w-auto rounded-none">
+                            <DropdownMenuItem className="p-0 whitespace-nowrap hover:bg-neutral-700">
+                                <a href={`/league/${id}`} className="block w-full h-full px-2 py-1.5 hover:text-amber-300">
+                                    {tournament}
+                                </a>
                             </DropdownMenuItem>
                         </DropdownMenuSubContent>
                     </DropdownMenuPortal>
                 </DropdownMenuSub>
             ) : (
                 <DropdownMenuSub>
-                    <DropdownMenuSubTrigger className="flex w-full items-center justify-between gap-2 [&>svg]:hidden text-white cursor-pointer hover:text-amber-300 hover:bg-neutral-700 transition-colors">
-                        <a href={`/league/${id}`} className="whitespace-nowrap">{tournament}</a>
-                    </DropdownMenuSubTrigger>
+                    <a href={`/league/${id}`} className="whitespace-nowrap">
+                        <DropdownMenuSubTrigger className="flex w-full items-center justify-between gap-2 [&>svg]:hidden text-white cursor-pointer hover:text-amber-300 hover:bg-neutral-700 transition-colors">
+                            {tournament}
+                        </DropdownMenuSubTrigger>
+                    </a>
                 </DropdownMenuSub>
             )}
         </>

@@ -24,7 +24,7 @@ const GAP_REM = 1.5; // espacio entre cada par de partidos de la primera ronda
 const VITE_API_URL = import.meta.env.VITE_API_URL;
 const WINNER_CLASS = "text-neutral-200 font-bold"; // estilo del que avanza
 const CHAMPION_CLASS = "text-amber-300 font-bold"; // estilo del campeón (final)
-const LOSER_CLASS = "text-neutral-300"; // estilo del eliminado (un tono más apagado)
+const LOSER_CLASS = "text-neutral-400"; // estilo del eliminado (un tono más apagado)
 const LOGO_URL = "https://sports.bzzoiro.com/img/team";
 
 // Logo del equipo según su id (si no hay equipo, deja un espacio para mantener la alineación)

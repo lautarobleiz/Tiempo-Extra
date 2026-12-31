@@ -116,11 +116,20 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
-.bebas-neue-regular {
+.bebas-neue-regular, #tiempo-extra-navbar {
   font-family: "Bebas Neue", sans-serif;
   font-weight: 400;
   font-style: oblique;
 }
+
+body {
+  font-family: "Sofia Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+ 
 
 
 @layer base {

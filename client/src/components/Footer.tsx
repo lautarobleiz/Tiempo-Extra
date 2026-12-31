@@ -7,7 +7,7 @@ export default function Footer (){
 
             <span className="text-center">
                 Developed by -{" "}
-                <a href="*" target="_blank" className="text-pink-800 hover:text-rose-900">
+                <a href="https://lautarobleiz.vercel.app" target="_blank" className="text-pink-800 hover:text-rose-900">
                     <TextRoll transition={{ ease: "easeIn", repeat: Infinity, repeatDelay: 5 }}>
                         Lautaro Francisco Bleiz
                     </TextRoll>{" "}

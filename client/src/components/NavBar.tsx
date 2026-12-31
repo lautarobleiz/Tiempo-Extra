@@ -10,6 +10,7 @@ import { useState } from "react";
 export default function NavBar (){
 
     const [open, setOpen] = useState(false);
+    const disableLPF = true
 
     const motionVariants: Variants = {
         initial: { y: -20, opacity: 0 },
@@ -53,11 +54,21 @@ export default function NavBar (){
                         </svg>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="p-3 w-max min-w-56 bg-zinc-800 rounded-none border border-emerald-500">
+                        <DropdownMenuGroup className="hover:bg-neutral-700 transition-colors">
+                            <a href="/"><DropdownMenuLabel className="text-amber-300 hover:text-amber-400 bebas-neue-regular text-center text-lg">Inicio</DropdownMenuLabel></a>
+                        </DropdownMenuGroup>
+                        <DropdownMenuSeparator className="bg-zinc-600 my-3"/>
                         <DropdownMenuGroup>
                             <DropdownMenuLabel className="text-emerald-400 bebas-neue-regular text-center mb-2 text-lg">Países</DropdownMenuLabel>
                             {countries.map((country, index) => {
                                 return (
-                                    <SubmenuDropdown code={country.code} name={country.name} tournament={country.league} id={country.id}/>    
+                                    <>
+                                        {
+                                            //CUANDO QUIERA LA LIGA ARGENTINA, QUITAR LA RESTRICCIÓN.
+                                            //country.id != 85 &&
+                                            <SubmenuDropdown code={country.code} name={country.name} tournament={country.league} id={country.id}/>     
+                                        }
+                                    </>
                                 );
                             })}
                         </DropdownMenuGroup>
@@ -74,8 +85,8 @@ export default function NavBar (){
                 </DropdownMenu>
             </div>
 
-            <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
-                <a href="/" className="text-shadow-md text-emerald-500 text-shadow-emerald-700 bebas-neue-regular text-4xl flex items-center h-auto min-h-0">
+            <div id="tiempo-extra-navbar" className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
+                <a href="/" className="text-shadow-md text-emerald-500 text-shadow-emerald-700 text-4xl flex items-center h-auto min-h-0">
                     <TextLoop interval={5} className="pr-2">
                         <span>Tiempo</span>
                         <span>Tiempo</span>
